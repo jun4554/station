@@ -864,10 +864,15 @@ function sliderChange() {
 
 // 乗降客数テキスト変更処理
 function passengerTextChange() {
-    if (!$.isNumeric($('#passengerTextFrom').val()) || !$.isNumeric($('#passengerTextTo').val())) {
+    if (!isNumeric($('#passengerTextFrom').val()) || !isNumeric($('#passengerTextTo').val())) {
         return;
     }
     $('#range-slider').jRange('setValue', $('#passengerTextFrom').val() + "," + $('#passengerTextTo').val());
     updateSelectedPassengerDisplay();
     setMarker();
+}
+
+// 数値チェック関数
+function isNumeric(value) {
+    return !isNaN(parseFloat(value)) && isFinite(value);
 }
